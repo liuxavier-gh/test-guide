@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cayman Asset Management Test Instructions</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --bg-color: #f4f6f9;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        /* Language Switcher Button */
+        .lang-switch-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .lang-btn {
+            background-color: #fff;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 28px;
+            padding-right: 100px; /* Space for button */
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary-color);
+            font-size: 22px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        p, li {
+            font-size: 16px;
+            color: #4a4a4a;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        .code-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .step-block {
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+        }
+
+        .step-block:last-child {
+            border-bottom: none;
+        }
+
+        .image-container {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 6px;
+            margin-top: 15px;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.4);
+        }
+
+        .caption {
+            font-size: 0.9em;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Hide elements based on language */
+        [data-lang] {
+            display: none;
+        }
+        
+        /* Show default language (TW) */
+        [data-lang="tw"] {
+            display: block;
+        }
+
+        /* Inline handling for spans */
+        span[data-lang] {
+            display: none;
+        }
+        span[data-lang="tw"] {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="lang-switch-container">
+        <button class="lang-btn" onclick="toggleLanguage()">English / 中文</button>
+    </div>
+
+    <h1 data-lang="tw">Cayman 固定資產管理測試功能說明</h1>
+    <h1 data-lang="en">Cayman Asset Management Test Instructions</h1>
+    
+    <p data-lang="tw">我們目前在 Cayman 公司測試台已經有幾項固定資產管理的測試功能。您可以在此平台上進行操作測試。</p>
+    <p data-lang="en">We have implemented several asset management test features on the Cayman company testing platform. You can perform operational tests here.</p>
+    
+    <div class="alert">
+        <strong data-lang="tw">📝 測試重點任務：</strong>
+        <strong data-lang="en">📝 Key Testing Tasks:</strong>
+        <ol>
+            <li>
+                <span data-lang="tw">新增固定資產 (預付費用)，並設定其攤銷比例與部門。</span>
+                <span data-lang="en">Create a new fixed asset (prepaid expense) and set its amortization ratio and department.</span>
+            </li>
+            <li>
+                <span data-lang="tw">查詢您所新增的固定資產 (預付費用)。</span>
+                <span data-lang="en">Query the fixed asset (prepaid expense) you just created.</span>
+            </li>
+        </ol>
+    </div>
+
+    <div class="step-block">
+        <h2 data-lang="tw">1. 新增固定資產 (預付費用)</h2>
+        <h2 data-lang="en">1. Create Fixed Asset (Prepaid Expense)</h2>
+        
+        <p data-lang="tw">請點擊下方連結進入新增頁面：</p>
+        <p data-lang="en">Please click the link below to enter the creation page:</p>
+        
+        <a href="https://api-fa-03.sit.kkday.com/create_asset_amortization" target="_blank" class="btn">
+            <span data-lang="tw">前往新增頁面 &rarr;</span>
+            <span data-lang="en">Go to Create Page &rarr;</span>
+        </a>
+
+        <h3 data-lang="tw">操作參數設定</h3>
+        <h3 data-lang="en">Parameter Settings</h3>
+        <ul>
+            <li>
+                <span data-lang="tw">請使用傳票編號：</span>
+                <span data-lang="en">Source Voucher No: </span>
+                <span class="code-box">20240901006</span>
+            </li>
+            <li>
+                <span data-lang="tw"><strong>測試固定資產：</strong> 請使用序號 <span class="code-box">2 ~ 11</span></span>
+                <span data-lang="en"><strong>Test Fixed Assets:</strong> Use Sequence <span class="code-box">2 ~ 11</span></span>
+            </li>
+            <li>
+                <span data-lang="tw"><strong>測試預付費用：</strong> 請使用序號 <span class="code-box">13 ~ 22</span></span>
+                <span data-lang="en"><strong>Test Prepaid Expenses:</strong> Use Sequence <span class="code-box">13 ~ 22</span></span>
+            </li>
+            <li>
+                <strong style="color: #e74c3c;" data-lang="tw">重要注意：</strong>
+                <strong style="color: #e74c3c;" data-lang="en">Important:</strong>
+                <span data-lang="tw">資產取得日請設定為 <span class="code-box">2024/09</span></span>
+                <span data-lang="en">Set Acquisition Date to <span class="code-box">2024/09</span></span>
+            </li>
+        </ul>
+
+        <h3 data-lang="tw">步驟圖解 Step-by-Step</h3>
+        <h3 data-lang="en">Step-by-Step Guide</h3>
+        
+        <p>
+            <strong data-lang="tw">Step 1-1：輸入傳票資訊</strong>
+            <strong data-lang="en">Step 1-1: Enter Voucher Information</strong><br>
+            <span data-lang="tw">輸入傳票編號與序號後，點擊查詢並帶入資訊。</span>
+            <span data-lang="en">Enter the voucher number and sequence, then click query to load information.</span>
+        </p>
+        <div class="image-container">
+            <img src="螢幕擷取畫面 2025-12-29 115513.png" onerror="this.src='step1.png'" alt="Input Voucher Info">
+            <div class="caption">
+                <span data-lang="tw">▲ 請確認傳票編號輸入正確</span>
+                <span data-lang="en">▲ Verify the Voucher No is correct</span>
+            </div>
+        </div>
+        
+        <p>
+            <strong data-lang="tw">Step 1-2：設定攤提資訊</strong>
+            <strong data-lang="en">Step 1-2: Amortization Setup</strong><br>
+            <span data-lang="tw">設定資產類別、取得金額、殘值、年限，並確認取得日為 2024-09-01。</span>
+            <span data-lang="en">Set Asset Category, Value, Salvage Value, and Life. Confirm Acquisition Date is 2024-09-01.</span>
+        </p>
+        <div class="image-container">
+            <img src="螢幕擷取畫面 2025-12-29 115548.png" onerror="this.src='step2.png'" alt="Amortization Setup">
+            <div class="caption">
+                <span data-lang="tw">▲ 設定金額與日期</span>
+                <span data-lang="en">▲ Value and Date Settings</span>
+            </div>
+        </div>
+
+        <p>
+            <strong data-lang="tw">Step 1-3：設定每期攤提目標 (部門與比例)</strong>
+            <strong data-lang="en">Step 1-3: Allocation Rule Setting</strong><br>
+            <span data-lang="tw">設定費用歸屬部門與百分比，確保總和為 100%。</span>
+            <span data-lang="en">Set target departments and percentages. Ensure the total is 100%.</span>
+        </p>
+        <div class="image-container">
+            <img src="螢幕擷取畫面 2025-12-29 115625.png" onerror="this.src='step3.png'" alt="Allocation Rule">
+            <div class="caption">
+                <span data-lang="tw">▲ 部門分攤設定</span>
+                <span data-lang="en">▲ Department Allocation Settings</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <h2 data-lang="tw">2. 查詢與檢視資產</h2>
+        <h2 data-lang="en">2. Query and View Asset</h2>
+        
+        <p data-lang="tw">新增完成後，您可以查詢您所新增的該筆資產，並檢視細節。</p>
+        <p data-lang="en">After creation, you can query the asset and view its details.</p>
+        
+        <a href="https://api-fa-03.sit.kkday.com/asset_amortization_query" target="_blank" class="btn">
+            <span data-lang="tw">前往資產查詢 &rarr;</span>
+            <span data-lang="en">Go to Asset Query &rarr;</span>
+        </a>
+
+        <h3 data-lang="tw">查詢結果</h3>
+        <h3 data-lang="en">Search Result</h3>
+        <p data-lang="tw">輸入相關條件搜尋後，可看到資產列表。</p>
+        <p data-lang="en">Enter criteria to search and view the asset list.</p>
+        
+        <div class="image-container">
+            <img src="螢幕擷取畫面 2025-12-29 120701.png" onerror="this.src='step4.png'" alt="Query Result">
+            <div class="caption">
+                <span data-lang="tw">▲ 查詢結果列表，點擊右側 Detail 查看細節</span>
+                <span data-lang="en">▲ Search result list, click 'Detail' to view more</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <h2 data-lang="tw">3. 資產細節與攤銷明細</h2>
+        <h2 data-lang="en">3. Asset Details & Amortization Schedule</h2>
+        
+        <p data-lang="tw">在查詢畫面點擊「Detail」或直接訪問下方連結，可查看資產詳細設定與攤銷表。</p>
+        <p data-lang="en">Click "Detail" in the query screen or use the link below to see details and schedule.</p>
+        
+        <a href="https://api-fa-03.sit.kkday.com/asset_amortization_detail_query/7" target="_blank" class="btn">
+            <span data-lang="tw">前往資產細節 &rarr;</span>
+            <span data-lang="en">Go to Asset Detail &rarr;</span>
+        </a>
+
+        <h3 data-lang="tw">預期攤銷資料</h3>
+        <h3 data-lang="en">Expected Amortization Schedule</h3>
+        <p data-lang="tw">系統計算出的每期攤銷金額與餘額表。</p>
+        <p data-lang="en">System-calculated amortization amount and balance per period.</p>
+        
+        <div class="image-container">
+            <img src="螢幕擷取畫面 2025-12-29 120631.png" onerror="this.src='step6.png'" alt="Amortization Schedule">
+            <div class="caption">
+                <span data-lang="tw">▲ 系統自動產生的攤銷時程表</span>
+                <span data-lang="en">▲ Auto-generated amortization schedule</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentLang = 'tw';
+
+    function toggleLanguage() {
+        // Switch state
+        currentLang = currentLang === 'tw' ? 'en' : 'tw';
+        
+        // Hide all lang elements
+        const allLangElements = document.querySelectorAll('[data-lang]');
+        allLangElements.forEach(el => {
+            el.style.display = 'none';
+        });
+
+        // Show current lang elements
+        const currentLangElements = document.querySelectorAll(`[data-lang="${currentLang}"]`);
+        currentLangElements.forEach(el => {
+            // Check if it's a span (inline) or block level
+            if (el.tagName === 'SPAN' || el.tagName === 'STRONG') {
+                el.style.display = 'inline';
+            } else {
+                el.style.display = 'block';
+            }
+        });
+
+        // Update button text logic if needed, currently static
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        // Ensure default state matches logic
+        const twElements = document.querySelectorAll(`[data-lang="tw"]`);
+        twElements.forEach(el => {
+             if (el.tagName === 'SPAN' || el.tagName === 'STRONG') {
+                el.style.display = 'inline';
+            } else {
+                el.style.display = 'block';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
